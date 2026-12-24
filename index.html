@@ -4,30 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaron 1401 · Meine Projekte</title>
-<meta name="claude:search" content="Persönliche Projekte-Website von Jaron 1401 mit goldenen Würfeln, die man antippen kann. Zeigt Projekte mit Status, Zahlen aus GitHub, Arbeitsweise und einen kleinen Würfel-Baukasten.">
-<meta name="description" content="Apps, Events und Geräte: was Jaron 1401 baut.">
+<meta name="claude:search" content="Persönliche Projekte-Website von Jaron 1401 im Würfel-Stil: Projekte mit Erklärungen, Zahlen aus GitHub, Zeitleiste und Spielereien wie 3D-Gehäuse, Beat-Pad und Würfel-Baukasten.">
+<meta name="description" content="Apps, KI, Events und Geräte: was Jaron 1401 baut.">
 <link rel="icon" href="bilder/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a class="logo" href="#top"><i></i>Jaron<b>1401</b></a><div><a href="#projekte">Projekte</a><a href="#zahlen">Zahlen</a><a href="#weg">So baue ich</a><a href="#spiel">Spielen</a></div></nav>
+<div id="fortschritt" aria-hidden="true"></div>
+<nav><a class="logo" href="#top"><i></i>Jaron<b>1401</b></a><div id="menu"><a href="#top-projekte">Highlights</a><a href="#ki">KI</a><a href="#nexus">Nexus</a><a href="#projekte">Projekte</a><a href="#werkstatt">Werkstatt</a><a href="#zahlen">Zahlen</a><a href="#zeitleiste">Zeitleiste</a><a href="#weg">So baue ich</a></div></nav>
 <main id="top">
 <header class="hero">
   <canvas id="wuerfel" role="img" aria-label="1401 aus goldenen Würfeln. Antippen wirbelt sie auf."></canvas>
   <p class="tipp">Tipp mich an</p>
-  <div class="w"><h1>Ich baue <span id="wort">Apps</span>.</h1><p class="lead">Und alles, was mir dabei fehlt.</p>
-  <p class="cta"><a class="btn" href="#projekte">Projekte ansehen</a><a class="btn leise" href="#spiel">Selbst bauen</a></p></div>
+  <div class="w"><h1>Ich baue <span id="wort">Apps</span>.</h1><p class="lead">Und alles, was mir dabei fehlt: eine KI-Zentrale, ein Rave, eigene Geräte.</p>
+  <p class="cta"><a class="btn" href="#top-projekte">Das Wichtigste</a><a class="btn leise" href="#werkstatt">Zum Spielen</a></p></div>
+  <div class="w"><div id="kurz" class="kacheln"></div></div>
 </header>
-<section id="projekte" class="w"><h2>Projekte</h2><div class="chips" id="filter" role="group" aria-label="Projekte filtern"></div><div id="liste" class="liste"></div></section>
-<section id="zahlen" class="w"><h2>Wie viel drinsteckt</h2><div id="kacheln" class="kacheln"></div>
-  <div class="chips" id="modus" role="group" aria-label="Messgröße"></div><div id="balken"></div>
-  <h3>Seit wann</h3><div id="zeit"></div><p class="klein" id="stand"></p></section>
-<section id="weg" class="w"><h2>So baue ich</h2><div class="schritte" id="schritte"></div><p id="schritt-text" class="schritt-text" aria-live="polite"></p></section>
-<section id="spiel" class="w"><h2>Bau selbst was</h2><p class="lead">Tipp auf ein Feld, um Würfel zu stapeln.</p>
-  <div class="spielfeld"><canvas id="bau" aria-label="Würfel-Baukasten"></canvas></div>
-  <p class="cta"><button class="btn leise" id="zufall">Überrasch mich</button><button class="btn leise" id="leer">Alles weg</button></p></section>
+<div class="band" aria-label="Werkzeuge"><div id="band"></div></div>
+
+<section class="w kern">
+  <p data-zeig>Ich warte nicht, bis es das Werkzeug gibt. <mark>Ich baue es.</mark></p>
+  <p data-zeig>Meine KIs sollen nicht bei null anfangen. Deshalb gibt es <mark>JOPML Nexus</mark>.</p>
+  <p data-zeig>Und am <mark>9. Januar 2027</mark> wird es laut.</p>
+</section>
+
+<section id="top-projekte" class="w"><h2>Highlights</h2><div id="spot"></div></section>
+
+<section id="ki" class="w"><h2>KI im Alltag</h2><p class="lead">Ich nutze KI zum <mark data-zeig>Planen, Bauen, Coden</mark> und für Social Media. Such dir einen Bereich aus.</p><div id="ki-wahl" class="chips" role="group" aria-label="Bereich wählen"></div><div id="ki-text" class="baustein" aria-live="polite"></div></section>
+
+<section id="nexus" class="w"><h2>Was in Nexus steckt</h2><p class="lead">Tipp auf einen Baustein.</p><div id="bausteine" class="bausteine"></div><div id="baustein" class="baustein" aria-live="polite"></div>
+  <h3>So läuft eine KI-Staffel</h3><p class="lead">Ein Beispiel: Das Limit ist voll, die nächste KI übernimmt.</p>
+  <div class="staffel"><div class="ki" data-ki="0"><b>Claude</b><i></i></div><div class="tresor"><b>Vault</b><small id="vaultstand">leer</small></div><div class="ki" data-ki="1"><b>ChatGPT</b><i></i></div><div class="ki" data-ki="2"><b>Mein PC</b><i></i></div></div>
+  <p id="staffeltext" class="merksatz" aria-live="polite">Bereit.</p><p class="cta"><button class="btn" id="staffel">Staffel starten</button></p>
+</section>
+
+<section id="projekte" class="w"><h2>Alle Projekte</h2><div class="chips" id="filter-art" role="group" aria-label="Nach Art filtern"></div><div class="chips" id="filter-status" role="group" aria-label="Nach Status filtern"></div><p class="klein" id="anzahl" aria-live="polite"></p><div id="liste" class="liste"></div></section>
+
+<section id="werkstatt" class="w"><h2>Werkstatt zum Anfassen</h2>
+  <div class="spiel" data-zeig><h3>Gehäuse drehen</h3><p>Das echte 3D-Modell meines Status-Displays. Ziehen oder Pfeiltasten.</p><canvas id="stl" tabindex="0" aria-label="3D-Modell des Display-Gehäuses, mit Pfeiltasten drehbar"></canvas><p class="cta"><button class="btn leise" data-teil="1_front">Front</button><button class="btn leise" data-teil="2_rueckteil">Rückteil</button></p></div>
+  <div class="spiel" data-zeig><h3>Status-Display</h3><p>So soll es aussehen (Nachbau mit Beispieldaten).</p><div class="geraet"><div class="schirm"><span id="d-status">● Arbeitet</span><span id="d-projekt">Projekt: Website</span><strong id="d-zahl">42 %</strong><small>Kontingent</small><div class="balken"><i id="d-balken"></i></div><small id="d-schritt">Schritt 3 von 5</small></div><div class="tasten"><button data-d="-1" aria-label="Vorheriges Projekt">‹</button><button data-d="0" aria-label="Display an oder aus">⏻</button><button data-d="1" aria-label="Nächstes Projekt">›</button></div></div></div>
+  <div class="spiel" data-zeig><h3>Makropad</h3><p>Vier Tasten, eine KI. Drück mal.</p><pre id="term" aria-live="polite">› Claude wartet …</pre><div class="pad" id="pad"></div></div>
+  <div class="spiel" data-zeig><h3>Beat bauen</h3><p>Für den Rave zum Warmwerden. Ton erst nach „Start“.</p><div id="beat" class="beat"></div><p class="cta"><button class="btn" id="play">Start</button><button class="btn leise" id="beat-neu">Neuer Beat</button></p></div>
+  <div class="spiel breit" data-zeig><h3>Würfel stapeln</h3><p>Tipp auf ein Feld.</p><canvas id="bau" aria-label="Würfel-Baukasten"></canvas><p class="cta"><button class="btn leise" id="zufall">Überrasch mich</button><button class="btn leise" id="leer">Alles weg</button></p></div>
+</section>
+
+<section id="zahlen" class="w"><h2>Zahlen</h2><p class="lead">Aus GitHub gezählt, nicht geschätzt.</p><div id="kacheln" class="kacheln"></div>
+  <h3>Jeder Tag ein Würfel</h3><p class="lead">Je heller, desto mehr Commits. Tipp auf einen Tag.</p><div id="kalender" class="kalender"></div><p id="tagtext" class="merksatz" aria-live="polite"></p>
+  <h3>So ist es gewachsen</h3><svg id="kurve" viewBox="0 0 600 220" role="img" aria-label="Summe der Commits von Ende Oktober bis 24. Dezember"></svg>
+  <h3>Sprachen</h3><div id="sprachen" class="sprachen"></div><p id="sprachtext" class="merksatz"></p>
+  <h3>Wo die Arbeit steckt</h3><div class="chips" id="modus" role="group" aria-label="Messgröße"></div><div id="balken"></div><p class="klein" id="stand"></p>
+</section>
+
+<section id="zeitleiste" class="w"><h2>Zeitleiste</h2><ol id="zeit" class="zeit"></ol></section>
+
+<section id="weg" class="w"><h2>So baue ich</h2><div class="schritte" id="schritte"></div><p id="schritt-text" class="merksatz" aria-live="polite"></p>
+  <h3>Gerade dran</h3><ul class="jetzt"><li data-zeig><b>Nexus</b> mehr direkt im Chat erledigen lassen</li><li data-zeig><b>Nexus-Launcher</b> fertig testen und veröffentlichen</li><li data-zeig><b>Status-Display</b> zusammenstecken und Gehäuse drucken</li><li data-zeig><b>Ravenation</b> alles für den 9. Januar</li></ul>
+</section>
 </main>
-<footer class="w"><div id="kontakt" class="chips"></div><p class="klein">Ohne Tracking. Der Quellcode der Projekte ist privat.</p></footer>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<footer class="w"><h2>Schreib mir</h2><div id="kontakt" class="chips"></div><p class="klein">Ohne Tracking. Der Quellcode der Projekte ist privat. Bilder aus den Apps zeigen Beispieldaten.</p></footer>
+<script src="data.js"></script><script src="zahlen.js"></script><script src="app.js"></script><script src="spiele.js"></script>
 </body></html>
