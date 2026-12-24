@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaron 1401 · Meine Projekte</title>
+<meta name="claude:search" content="Persönliche Projekte-Website von Jaron 1401 mit goldenen Würfeln, die man antippen kann. Zeigt Projekte mit Status, Zahlen aus GitHub, Arbeitsweise und einen kleinen Würfel-Baukasten.">
+<meta name="description" content="Apps, Events und Geräte: was Jaron 1401 baut.">
+<link rel="icon" href="bilder/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="logo" href="#top"><i></i>Jaron<b>1401</b></a><div><a href="#projekte">Projekte</a><a href="#zahlen">Zahlen</a><a href="#weg">So baue ich</a><a href="#spiel">Spielen</a></div></nav>
+<main id="top">
+<header class="hero">
+  <canvas id="wuerfel" role="img" aria-label="1401 aus goldenen Würfeln. Antippen wirbelt sie auf."></canvas>
+  <p class="tipp">Tipp mich an</p>
+  <div class="w"><h1>Ich baue <span id="wort">Apps</span>.</h1><p class="lead">Und alles, was mir dabei fehlt.</p>
+  <p class="cta"><a class="btn" href="#projekte">Projekte ansehen</a><a class="btn leise" href="#spiel">Selbst bauen</a></p></div>
+</header>
+<section id="projekte" class="w"><h2>Projekte</h2><div class="chips" id="filter" role="group" aria-label="Projekte filtern"></div><div id="liste" class="liste"></div></section>
+<section id="zahlen" class="w"><h2>Wie viel drinsteckt</h2><div id="kacheln" class="kacheln"></div>
+  <div class="chips" id="modus" role="group" aria-label="Messgröße"></div><div id="balken"></div>
+  <h3>Seit wann</h3><div id="zeit"></div><p class="klein" id="stand"></p></section>
+<section id="weg" class="w"><h2>So baue ich</h2><div class="schritte" id="schritte"></div><p id="schritt-text" class="schritt-text" aria-live="polite"></p></section>
+<section id="spiel" class="w"><h2>Bau selbst was</h2><p class="lead">Tipp auf ein Feld, um Würfel zu stapeln.</p>
+  <div class="spielfeld"><canvas id="bau" aria-label="Würfel-Baukasten"></canvas></div>
+  <p class="cta"><button class="btn leise" id="zufall">Überrasch mich</button><button class="btn leise" id="leer">Alles weg</button></p></section>
+</main>
+<footer class="w"><div id="kontakt" class="chips"></div><p class="klein">Ohne Tracking. Der Quellcode der Projekte ist privat.</p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
